@@ -8,6 +8,9 @@ import com.gestion.eventos.api.mapper.EventMapper;
 import com.gestion.eventos.api.service.IEventService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -28,19 +31,20 @@ public class EventController {
 
     @GetMapping
     @PreAuthorize("hasAnyRole('ADMIN', 'USER')")
-    public ResponseEntity<List<EventResponseDto>> getAllEvents(){
-        List<Event> events = eventService.findAll();
+    public ResponseEntity<Page<EventResponseDto>> getAllEvents(
+            @RequestParam(required = false) String name,
+            @PageableDefault(page = 0, size = 10, sort = "name")Pageable pageable
+            ){
 
-        List<EventResponseDto> responseDtos = eventMapper.toEventRespondeDtoList(events);
-        return ResponseEntity.ok(responseDtos);
+        Page<EventResponseDto> events = eventService.findAll(name, pageable);
+        return ResponseEntity.ok(events);
     }
 
 
     @PostMapping
     @PreAuthorize("hasAnyRole('ADMIN')")
     public ResponseEntity<EventResponseDto> createEvent(@Valid @RequestBody EventRequestDto requestDto){
-        Event eventToSave = eventMapper.toEntity(requestDto);
-        Event eventSaved = eventService.save(eventToSave);
+        Event eventSaved = eventService.save(requestDto);
         EventResponseDto responseDto = eventMapper.toResponseDto(eventSaved);
 
         return new ResponseEntity<>(responseDto, HttpStatus.CREATED);
@@ -60,9 +64,7 @@ public class EventController {
             @PathVariable Long id,
             @Valid @RequestBody EventRequestDto requestDto)
     {
-        Event eventUpdate = eventService.findById(id);
-        eventMapper.updateEventFromDto(requestDto, eventUpdate);
-        Event updateEvent = eventService.save(eventUpdate);
+        Event updateEvent = eventService.update(id, requestDto);
         return ResponseEntity.ok(eventMapper.toResponseDto(updateEvent));
 
     }

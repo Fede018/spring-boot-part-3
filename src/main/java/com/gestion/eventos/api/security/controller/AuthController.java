@@ -1,13 +1,11 @@
-package com.gestion.eventos.api.controller;
+package com.gestion.eventos.api.security.controller;
 
 
-import com.gestion.eventos.api.domain.Role;
 import com.gestion.eventos.api.domain.User;
-import com.gestion.eventos.api.dto.JwtAuthResponseDto;
-import com.gestion.eventos.api.dto.LoginDto;
-import com.gestion.eventos.api.dto.RegisterDto;
+import com.gestion.eventos.api.security.dto.JwtAuthResponseDto;
+import com.gestion.eventos.api.security.dto.LoginDto;
+import com.gestion.eventos.api.security.dto.RegisterDto;
 import com.gestion.eventos.api.mapper.UserMapper;
-import com.gestion.eventos.api.repository.IRoleRepository;
 import com.gestion.eventos.api.repository.IUserRepository;
 import com.gestion.eventos.api.security.jwt.JwtGenerator;
 import lombok.RequiredArgsConstructor;
@@ -23,8 +21,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.Collections;
-
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/v1/auth")
@@ -33,7 +29,6 @@ public class AuthController {
     private final AuthenticationManager authenticationManager;
     private final JwtGenerator jwtGenerator;
     private final IUserRepository userRepository;
-    private final IRoleRepository roleRepository;
     private final PasswordEncoder passwordEncoder;
     private final UserMapper userMapper;
 
@@ -63,13 +58,6 @@ public class AuthController {
 
         User user = userMapper.registerDtoToUser(registerDto);
         user.setPassword(passwordEncoder.encode(registerDto.getPassword()));
-
-        Role roles = roleRepository.findByName("ROLE_USER")
-                .orElseThrow(() ->
-                        new RuntimeException("Error, El rol del usuario no existe")
-                        );
-
-        user.setRoles(Collections.singleton(roles));
 
         userRepository.save(user);
 
