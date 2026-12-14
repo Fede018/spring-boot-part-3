@@ -1,5 +1,6 @@
 package com.gestion.eventos.api.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -27,8 +28,7 @@ public class User {
             inverseJoinColumns = @JoinColumn(name = "role_id", referencedColumnName = "id")
     )
 
-    @ToString.Exclude
-    @EqualsAndHashCode.Exclude
+
     private Set<Role> roles = new HashSet<>();
 
 
@@ -38,7 +38,12 @@ public class User {
             joinColumns = @JoinColumn(name = "user_id"),
             inverseJoinColumns = @JoinColumn(name = "event_id")
     )
+
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    @JsonIgnore
     private Set<Event> attendedEvents = new HashSet<>();
+
 
     public void addAttenedEvent(Event event){
         this.attendedEvents.add(event);

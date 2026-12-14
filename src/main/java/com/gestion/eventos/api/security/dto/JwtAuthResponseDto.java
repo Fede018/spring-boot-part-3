@@ -5,11 +5,11 @@ import lombok.Data;
 
 @Data
 public class JwtAuthResponseDto {
-    private String accesToken;
+    private String accessToken;
     private String tokenType = "Bearer ";
 
-    public JwtAuthResponseDto(String accesToken) {
-        this.accesToken = accesToken;
+    public JwtAuthResponseDto(String accessToken) {
+        this.accessToken = accessToken;
     }
 
 

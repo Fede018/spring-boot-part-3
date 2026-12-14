@@ -6,6 +6,8 @@ import com.gestion.eventos.api.dto.EventResponseDto;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+import java.util.List;
+
 
 public interface IEventService {
     Page<EventResponseDto> findAll(String name, Pageable pageable);
@@ -18,4 +20,9 @@ public interface IEventService {
 
     void deleteById(Long id);
 
+    List<Event> getAllEventsTheirDetailsProblematics();
+
+    List<Event> getAllEventsAndTheirDetailsOptimizeWithJoinFetch();
+
+    List<Event> findAllEventsWithAllDetailsOptimized();
 }
