@@ -3,7 +3,8 @@ package com.gestion.eventos.api.dto;
 import lombok.Data;
 
 import java.time.LocalDate;
- import java.util.Set;
+import java.util.HashSet;
+import java.util.Set;
 
 
 @Data
@@ -17,5 +18,8 @@ public class EventResponseDto {
     private String categoryName;
 
     private Set<SpeakerResponseDto> speakers;
+
+    public void setSpeakersIds(HashSet<Long> longs) {
+    }
 }
 
