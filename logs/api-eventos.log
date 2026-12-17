@@ -1,0 +1,69 @@
+2026-12-17 01:05:00.007 INFO  c.gestion.eventos.api.ApiApplication - Starting ApiApplication using Java 21.0.10 with PID 21796 (C:\Java\SpringBoot\api_\target\classes started by fede_ in C:\Java\SpringBoot\api_)
+2026-12-17 01:05:00.014 DEBUG c.gestion.eventos.api.ApiApplication - Running with Spring Boot v4.2.0, Spring v7.1.0
+2026-12-17 01:05:00.014 INFO  c.gestion.eventos.api.ApiApplication - The following 1 profile is active: "dev"
+2026-12-17 01:05:00.251 INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.1.6.Final
+2026-12-17 01:05:00.928 INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-17 01:05:00.993 INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 55 ms. Found 5 JPA repository interfaces.
+2026-12-17 01:05:01.532 INFO  o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-12-17 01:05:01.614 INFO  o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 1547 ms
+2026-12-17 01:05:01.745 INFO  org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-17 01:05:01.819 INFO  org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-12-17 01:05:02.290 INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-17 01:05:02.337 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-17 01:09:29.641 INFO  c.gestion.eventos.api.ApiApplication - Starting ApiApplication using Java 21.0.10 with PID 28732 (C:\Java\SpringBoot\api_\target\classes started by fede_ in C:\Java\SpringBoot\api_)
+2026-12-17 01:09:29.647 DEBUG c.gestion.eventos.api.ApiApplication - Running with Spring Boot v4.2.0, Spring v7.1.0
+2026-12-17 01:09:29.649 INFO  c.gestion.eventos.api.ApiApplication - The following 1 profile is active: "dev"
+2026-12-17 01:09:30.160 INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.1.6.Final
+2026-12-17 01:09:32.425 INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-17 01:09:32.645 INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 200 ms. Found 5 JPA repository interfaces.
+2026-12-17 01:09:34.387 INFO  o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-12-17 01:09:34.423 INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-12-17 01:09:34.427 INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-17 01:09:34.428 INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-17 01:09:34.641 INFO  o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 4879 ms
+2026-12-17 01:09:35.088 INFO  org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-17 01:09:35.331 INFO  org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-12-17 01:09:36.645 INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-17 01:09:36.771 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-17 01:09:39.641 INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@42f2cae8
+2026-12-17 01:09:39.646 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-17 01:09:41.192 INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://ep-polished-river-aywv7mqy-pooler.c-5.us-east-2.aws.neon.tech/gestioneventosdb?sslmode=require&channel_binding=require]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.7
+	Default catalog/schema: gestioneventosdb/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-17 01:09:43.405 INFO  org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-17 01:09:45.297 INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-17 01:09:45.391 INFO  o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-17 01:09:45.646 DEBUG c.g.e.a.s.j.JwtAuthenticationFilter - Filter 'jwtAuthenticationFilter' configured for use
+2026-12-17 01:09:46.706 INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name userDetailServiceImpl
+2026-12-17 01:09:46.979 WARN  o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-17 01:09:48.787 INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-12-17 01:09:48.799 WARN  o.s.b.w.s.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'
+2026-12-17 01:09:48.805 INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-17 01:09:48.809 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-17 01:09:50.347 INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-17 01:09:50.377 INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-12-17 01:09:50.414 ERROR o.s.b.d.LoggingFailureAnalysisReporter - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Web server failed to start. Port 8080 was already in use.
+
+Action:
+
+Identify and stop the process that's listening on port 8080 or configure this application to listen on another port.
+

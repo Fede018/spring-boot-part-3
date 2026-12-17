@@ -1,0 +1,27 @@
+spring:
+    datasource:
+    #   url: jdbc:h2:mem:gestioneventosdb
+        url: jdbc:postgresql://ep-polished-river-aywv7mqy-pooler.c-5.us-east-2.aws.neon.tech/gestioneventosdb?sslmode=require&channel_binding=require
+        username: neondb_owner
+        password: npg_KE2VxgSckD7C
+        driver-class-name: org.postgresql.Driver
+
+    jpa:
+        show-sql: true
+        hibernate:
+            ddl-auto: update
+
+    jwt:
+        secret: UnaClaveMuySecretaParaFirmarTusJWTTokensYQueNadieLosFalsifiqueEsImportant
+        expiration: 6000000
+logging:
+    level:
+        root: INFO
+        com:
+            gestion:
+                eventos: DEBUG
+        org:
+            springframework: INFO
+    pattern:
+        console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %highlight(%-5level) %cyan(%logger{36}) - %msg%n"
+

@@ -1,28 +1,11 @@
 spring:
   application:
     name: api
-  jpa:
-    show-sql: true
-    hibernate:
-      ddl-auto: create-drop
-      naming:
-        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
 
-  jwt:
-      secret: UnaClaveMuySecretaParaFirmarTusJWTTokensYQueNadieLosFalsifiqueEsImportant
-      expiration: 6000000
+  profiles:
+    active: dev
 
-  h2:
-    console:
-      enabled: false
-      path: /h2-console
 
-  datasource:
-#    url: jdbc:h2:mem:gestioneventosdb
-    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
-    username: sa
-    password: admin1234
-    driver-class-name: org.h2.Driver
 
 
 
